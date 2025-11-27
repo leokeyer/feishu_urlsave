@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞书URL保存 - 配置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>飞书URL保存 - 配置</h1>
+      <p class="subtitle">配置飞书应用信息和多维表格URL</p>
+    </div>
+
+    <div class="content">
+      <!-- 飞书应用配置 -->
+      <section class="config-section">
+        <h2>飞书应用配置</h2>
+        <p class="section-desc">请提供飞书开放平台应用的App ID和App Secret</p>
+
+        <div class="form-group">
+          <label for="appId">App ID:</label>
+          <input type="text" id="appId" placeholder="cli_xxxxxxxxxxxxxxxx">
+          <div class="help-text">飞书开放平台应用的唯一标识</div>
+        </div>
+
+        <div class="form-group">
+          <label for="appSecret">App Secret:</label>
+          <input type="password" id="appSecret" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+          <div class="help-text">飞书开放平台应用的密钥</div>
+        </div>
+      </section>
+
+      <!-- 多维表格配置 -->
+      <section class="config-section">
+        <h2>多维表格配置</h2>
+        <p class="section-desc">请提供要保存URL的飞书多维表格完整URL</p>
+
+        <div class="form-group">
+          <label for="tableUrl">表格URL:</label>
+          <input type="url" id="tableUrl" placeholder="https://xxx.feishu.cn/base/B3cibQKgVaqBcTsxj10cMoSMnXS?table=tblRlS0ozOVJTcKR&view=vewkJwjXGm">
+          <div class="help-text">多维表格的完整URL，包含table和view参数</div>
+        </div>
+      </section>
+
+      <!-- 字段映射说明 -->
+      <section class="config-section">
+        <h2>字段映射说明</h2>
+        <p class="section-desc">扩展会将数据保存到以下字段（请确保表格中存在这些字段）</p>
+
+        <div class="field-mapping">
+          <div class="mapping-item">
+            <span class="field-name">网站地址</span>
+            <span class="field-type">超链接</span>
+            <span class="field-desc">当前网页的URL</span>
+          </div>
+          <div class="mapping-item">
+            <span class="field-name">网站的中文说明</span>
+            <span class="field-type">文本</span>
+            <span class="field-desc">网页的中文描述</span>
+          </div>
+          <div class="mapping-item">
+            <span class="field-name">网站的备注</span>
+            <span class="field-type">多行文本</span>
+            <span class="field-desc">额外的备注信息</span>
+          </div>
+          <div class="mapping-item">
+            <span class="field-name">网站的标签</span>
+            <span class="field-type">单选</span>
+            <span class="field-desc">网页的标签分类</span>
+          </div>
+          <div class="mapping-item">
+            <span class="field-name">创建时间</span>
+            <span class="field-type">日期时间</span>
+            <span class="field-desc">记录创建的时间</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 操作按钮 -->
+      <section class="config-section">
+        <div class="form-actions">
+          <button id="testConnection" class="btn btn-secondary">测试连接</button>
+          <button id="saveConfig" class="btn btn-primary">保存配置</button>
+        </div>
+      </section>
+
+      <!-- 状态信息 -->
+      <section class="config-section">
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+      </section>
+
+      <!-- 使用说明 -->
+      <section class="config-section">
+        <h2>使用说明</h2>
+        <div class="instructions">
+          <ol>
+            <li>在飞书开放平台创建应用：<a href="https://open.feishu.cn/app" target="_blank">https://open.feishu.cn/app</a></li>
+            <li>为应用添加"查看、评论、编辑和管理多维表格"权限</li>
+            <li>获取应用的App ID和App Secret，填入上述配置</li>
+            <li>创建或打开一个多维表格，确保包含所需字段</li>
+            <li>将多维表格分享给应用，并设置"可编辑"权限</li>
+            <li>复制多维表格的完整URL，填入上述配置</li>
+            <li>点击"测试连接"验证配置是否正确</li>
+            <li>保存配置后即可使用扩展保存URL</li>
+          </ol>
+
+          <div class="tips">
+            <h3>重要提示：</h3>
+            <ul>
+              <li>应用需要发布到企业后才能使用API</li>
+              <li>确保多维表格已正确分享给应用</li>
+              <li>字段名称必须与表格中的实际字段名称完全一致</li>
+              <li>表格URL必须包含table和view参数才能正常工作</li>
+              <li>如果表格URL中没有table参数，扩展会自动使用第一个表格</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

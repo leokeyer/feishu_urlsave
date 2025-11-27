@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保存到飞书多维表格</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <!-- 头部内容：可爱狗狗SVG与标题 -->
+      <div class="header-content">
+        <div class="logo" aria-hidden="true">
+          <!-- 可爱狗狗SVG图像（纯前端矢量，不依赖外部资源） -->
+          <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- 脸部底色 -->
+            <circle cx="32" cy="36" r="20" fill="#FFE8C8" />
+            <!-- 耳朵 -->
+            <path d="M18 24 C14 16, 8 12, 8 20 C8 26, 12 28, 18 28" fill="#B77B5A" />
+            <path d="M46 24 C50 16, 56 12, 56 20 C56 26, 52 28, 46 28" fill="#B77B5A" />
+            <!-- 眼睛 -->
+            <circle cx="25" cy="36" r="3" fill="#333" />
+            <circle cx="39" cy="36" r="3" fill="#333" />
+            <!-- 鼻子 -->
+            <circle cx="32" cy="42" r="3" fill="#333" />
+            <!-- 嘴巴 -->
+            <path d="M26 46 Q32 50 38 46" stroke="#333" stroke-width="2" fill="none" />
+            <!-- 脸颊红晕 -->
+            <circle cx="22" cy="42" r="3" fill="#FFB3B3" opacity="0.8" />
+            <circle cx="42" cy="42" r="3" fill="#FFB3B3" opacity="0.8" />
+          </svg>
+        </div>
+        <h2 class="title">飞书URL保存</h2>
+        <div class="header-actions">
+          <button id="headerConfigBtn" class="btn btn-secondary btn-small" title="配置飞书信息">配置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 编辑表单 -->
+    <div id="editForm" class="form-container">
+      <div class="form-group">
+        <label for="url">网站地址:</label>
+        <input type="url" id="url" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="description">网站的中文说明:</label>
+        <textarea id="description" rows="2" placeholder="请输入网站的中文说明..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="remark">网站的备注:</label>
+        <textarea id="remark" rows="2" placeholder="请输入网站的备注..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="tagsInput">网站的标签:</label>
+        <div id="tagsChips" class="chips" aria-label="标签输入">
+          <input type="text" id="tagsInput" placeholder="输入后按回车创建标签" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button id="saveBtn" class="btn btn-primary">保存到飞书</button>
+        <button id="cancelBtn" class="btn btn-secondary">取消</button>
+      </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div id="confirmDialog" class="dialog-container" style="display: none;">
+      <div class="dialog-content">
+        <div id="dialogMessage" class="dialog-message" style="display: none;"></div>
+        <h3>URL已存在</h3>
+        <p>该网站地址已在表格中存在，是否要覆盖更新现有记录？</p>
+
+        <div class="existing-record">
+          <h4>现有记录信息：</h4>
+          <div class="record-field">
+            <label>网站地址:</label>
+            <span id="existingUrl"></span>
+          </div>
+          <div class="record-field">
+            <label>网站的中文说明:</label>
+            <span id="existingDescription"></span>
+          </div>
+          <div class="record-field">
+            <label>网站的备注:</label>
+            <span id="existingRemark"></span>
+          </div>
+          <div class="record-field">
+            <label>网站的标签:</label>
+            <span id="existingTags"></span>
+          </div>
+          <div class="record-field">
+            <label>创建时间:</label>
+            <span id="existingTime"></span>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="confirmUpdateBtn" class="btn btn-primary">覆盖更新</button>
+          <button id="confirmCancelBtn" class="btn btn-secondary">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 加载状态 -->
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>正在保存...</p>
+    </div>
+
+    <!-- 错误信息 -->
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+    <!-- 成功信息 -->
+    <div id="successMessage" class="success-message" style="display: none;"></div>
+
+    <!-- 配置提示 -->
+    <div id="configTip" class="config-tip" style="display: none;">
+      <p>请先配置飞书应用信息</p>
+      <button id="configBtn" class="btn btn-primary">去配置</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
